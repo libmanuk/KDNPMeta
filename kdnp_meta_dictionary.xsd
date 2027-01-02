@@ -37,6 +37,20 @@
     </xs:restriction>
   </xs:simpleType>
 
+  <!-- A four-digit year, or empty when there is no embargo -->
+  <xs:simpleType name="EmbargoYear">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="([0-9]{4})?"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="StatusEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Active"/>
+      <xs:enumeration value="Inactive"/>
+    </xs:restriction>
+  </xs:simpleType>
+
   <xs:simpleType name="RegionEnum">
     <xs:restriction base="xs:string">
       <xs:enumeration value="Eastern Coalfield"/>
@@ -253,6 +267,12 @@
       </xs:annotation>
     </xs:element>
 
+    <xs:element name="NDNPBatch" type="xs:string" minOccurs="0">
+      <xs:annotation>
+        <xs:documentation>The NDNP batch in which this issue was delivered, if any.</xs:documentation>
+      </xs:annotation>
+    </xs:element>
+
     <xs:element name="Partners" type="xs:string" minOccurs="0">
       <xs:annotation>
         <xs:documentation>Names of partners involved with the newspaper issue, if any.</xs:documentation>
@@ -319,6 +339,24 @@
       </xs:annotation>
     </xs:element>
 
+    <xs:element name="ArchivalStorageLocation" type="xs:string" minOccurs="0">
+      <xs:annotation>
+        <xs:documentation>Where the archival copy of the issue is stored.</xs:documentation>
+      </xs:annotation>
+    </xs:element>
+
+    <xs:element name="Embargo" type="EmbargoYear" minOccurs="0">
+      <xs:annotation>
+        <xs:documentation>The year the embargo ended, as a four-digit number (YYYY). Empty if there is no embargo.</xs:documentation>
+      </xs:annotation>
+    </xs:element>
+
+    <xs:element name="Status" type="StatusEnum" minOccurs="0">
+      <xs:annotation>
+        <xs:documentation>Whether the content has been indexed for online access: "Active" if it has, "Inactive" if it has not.</xs:documentation>
+      </xs:annotation>
+    </xs:element>
+
     <xs:element name="Edition" type="TwoDigitNumber" minOccurs="1">
       <xs:annotation>
         <xs:documentation>The edition or copy number of the issue, as a two-digit number.</xs:documentation>
@@ -379,4 +417,3 @@
   </xs:element>
 
 </xs:schema>
-
